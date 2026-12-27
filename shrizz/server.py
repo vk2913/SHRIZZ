@@ -111,8 +111,7 @@ def make_handler(
             allowed = {
                 "app.css": "text/css",
                 "app.js": "application/javascript",
-                "crtwarp.js": "application/javascript",
-                "neonglyphs.js": "application/javascript",
+                "backdrop.js": "application/javascript",
                 "qr.js": "application/javascript",
             }
             if filename not in allowed:

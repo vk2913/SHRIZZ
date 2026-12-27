@@ -8,8 +8,7 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<div id="crt-bg" class="crt-warp-container" aria-hidden="true"></div>
-<div id="glyphs-bg" class="neon-glyphs-container" aria-hidden="true"></div>
+<div id="backdrop-bg" class="backdrop-container" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s0" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="currentColor" stroke="#070A12" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="#070A12"/><path d="M24 8v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
 <symbol id="s1" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="40" rx="5" fill="#070A12"/><rect x="10" y="16" width="28" height="14" rx="4" fill="currentColor" stroke="#070A12" stroke-width="3"/><path d="M24 18v10" stroke="#070A12" stroke-width="2"/></symbol>
@@ -82,41 +81,10 @@
 <div id="bar" class="pbar"><div class="eq2"><s></s><s></s><s></s><s></s></div><span id="np"></span>
 <button id="pv" class="mini">&#9198;</button><button id="pp" class="mini">&#9199;</button><button id="nx" class="mini">&#9197;</button><input type="range" id="sk" min="0" max="1000" value="0"></div>
 
-<script src="/static/crtwarp.js"></script>
-<script src="/static/neonglyphs.js"></script>
+<script src="/static/backdrop.js"></script>
 <script src="/static/qr.js"></script>
 <script>
-if (window.initCRTWarp) {
-  window.initCRTWarp(document.getElementById('crt-bg'), {
-    color: '#167A9C',
-    backgroundColor: '#070A12',
-    mask: 'aperture',
-    columns: 120,
-    curvature: 0.18,
-    persistence: 0.42,
-    scanlineStrength: 0.52,
-    brightness: 0.44,
-    bloom: 0.85,
-    vignette: 0.52
-  });
-}
-if (window.initNeonGlyphs) {
-  window.initNeonGlyphs(document.getElementById('glyphs-bg'), {
-    maskCanvas: document.querySelector('#crt-bg canvas'),
-    colors: ['#FF55E0', '#00F5D4', '#7DF9FF', '#C6FF00'],
-    characters: '♪♫♬♩♭♯𝄞',
-    cellSize: 22,
-    depth: 8,
-    tilt: 30,
-    turn: -10,
-    perspective: 58,
-    sway: 0.55,
-    density: 0.095,
-    speed: 0.25,
-    opacity: 0.85,
-    brightness: 1.25
-  });
-}
+if (window.initBackdrop) window.initBackdrop(document.getElementById('backdrop-bg'));
 </script>
 <script src="/static/app.js"></script>
 </body>

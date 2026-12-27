@@ -155,6 +155,7 @@ async function poll(){
   if(s.running)wasRunning=true;
   const act=s.running||s.items.some(i=>BUSY.includes(i.status));
   render(s);app.classList.toggle('on',act);b.disabled=s.running;
+  if(window.setBackdropEnergy)window.setBackdropEnergy(act||(typeof au!=='undefined'&&!au.paused)?1:0);
   b.textContent=s.running?'Working...':'Download all';
   if(act)timer=setTimeout(poll,600);
  }catch(e){timer=setTimeout(poll,3000)}
@@ -208,8 +209,7 @@ tabs.forEach(x=>x.onclick=()=>{
  tabs.forEach(y=>y.classList.toggle('on',y===x));
  const isLib=x.dataset.v==='vlib';
  $('vdl').hidden=isLib;$('vlib').hidden=!isLib;
- if(window.setCRTColor)window.setCRTColor(isLib?'#3456D1':'#167A9C');
- if(window.setGlyphColors)window.setGlyphColors(isLib?['#00F5D4','#7DF9FF','#C77DFF','#C6FF00']:['#FF55E0','#00F5D4','#7DF9FF','#C6FF00']);
+ if(window.setBackdropMode)window.setBackdropMode(isLib?'lib':'dl');
  if(isLib)loadLib();
 });
 
@@ -265,7 +265,8 @@ function playUrl(src,label){cur=src;au.src=src;au.play();$('np').textContent=lab
 function play(n){const x=queue[n];if(!x)return;cur=x.folder+'/'+x.fn;au.src=url(x.folder,x.fn);au.play();$('np').textContent=nm(x.fn);$('bar').classList.add('show');mark()}
 function stop(){au.pause();au.removeAttribute('src');cur='';$('bar').classList.remove('show')}
 au.onended=()=>{const i=idx();if(i>=0&&i+1<queue.length)play(i+1)};
-au.onplay=()=>$('bar').classList.add('playing');au.onpause=()=>$('bar').classList.remove('playing');
+au.onplay=()=>{$('bar').classList.add('playing');if(window.setBackdropEnergy)window.setBackdropEnergy(1)};
+au.onpause=()=>{$('bar').classList.remove('playing');if(window.setBackdropEnergy)window.setBackdropEnergy(0)};
 $('pp').onclick=()=>au.paused?au.play():au.pause();
 $('pv').onclick=()=>{const i=idx();if(i>0)play(i-1)};
 $('nx').onclick=()=>{const i=idx();if(i>=0&&i+1<queue.length)play(i+1)};
