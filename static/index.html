@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="csrf-token" content="__CSRF__">
+<title>SHRIZZ — Universal 320K</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="crt-bg" class="crt-warp-container" aria-hidden="true"></div>
+<div id="glyphs-bg" class="neon-glyphs-container" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="currentColor" stroke="#070A12" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="#070A12"/><path d="M24 8v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="s1" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="40" rx="5" fill="#070A12"/><rect x="10" y="16" width="28" height="14" rx="4" fill="currentColor" stroke="#070A12" stroke-width="3"/><path d="M24 18v10" stroke="#070A12" stroke-width="2"/></symbol>
+<symbol id="s2" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#070A12" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#3b2e5c" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="currentColor"/><circle cx="24" cy="24" r="1.8" fill="#070A12"/></symbol>
+<symbol id="s3" viewBox="0 0 48 48"><path d="M8 28V24a16 16 0 0 1 32 0v4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="5" y="27" width="10" height="15" rx="4" fill="currentColor" stroke="#070A12" stroke-width="2"/><rect x="33" y="27" width="10" height="15" rx="4" fill="currentColor" stroke="#070A12" stroke-width="2"/></symbol>
+<symbol id="s4" viewBox="0 0 48 48"><rect x="3" y="5" width="42" height="38" rx="8" fill="currentColor" stroke="#070A12" stroke-width="3"/><circle cx="24" cy="25" r="13" fill="#070A12"/><circle cx="24" cy="25" r="6" fill="currentColor"/><rect x="8" y="9" width="10" height="4" rx="2" fill="#070A12"/></symbol>
+<symbol id="s5" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="#070A12" stroke="currentColor" stroke-width="3"/><rect x="11" y="22" width="6" height="16" rx="2" fill="currentColor"/><rect x="21" y="12" width="6" height="26" rx="2" fill="currentColor"/><rect x="31" y="18" width="6" height="20" rx="2" fill="currentColor"/></symbol>
+</defs></svg>
+
+<main id="app">
+<header>
+ <div class="deck"><div class="glow"></div>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <g class="disc">
+    <circle cx="50" cy="50" r="46" fill="#18181b" stroke="#2f2f34"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="#26262a"/><circle cx="50" cy="50" r="30" fill="none" stroke="#26262a"/>
+    <circle cx="50" cy="50" r="16" fill="#C6FF00"/><path d="M50 34a16 16 0 0 1 14 8" stroke="#070A12" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="2.5" fill="#070A12"/>
+   </g>
+   <g class="arm"><line x1="86" y1="8" x2="62" y2="46" stroke="#F4F6FA" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="8" r="4.5" fill="#8D95A8"/></g>
+  </svg></div>
+ <div class="hmain">
+  <div class="htop"><h1><b>SHRIZZ</b> <span class="badge">__MODE_BADGE__</span></h1><button type="button" id="shb" class="mini sharebtn" title="Share / QR code">Share</button></div>
+  <div class="sub">Universal 320K Song Fetcher &mdash; YouTube, Spotify, Instagram, Apple Music, Share links &amp; more</div>
+ </div>
+</header>
+<div class="beats" id="beats"></div>
+<nav class="tabs"><button class="on" data-v="vdl">Download</button><button data-v="vlib">Library</button></nav>
+<div id="vdl">
+<section class="card" id="dropzone">
+ <div class="lrow">
+  <label for="t">Song names, links, or drop a .txt / .m3u / .csv file</label>
+  <span class="lacts"><button type="button" id="imp" class="mini">Import</button><button type="button" id="paste" class="mini">Paste</button><button type="button" id="clr" class="mini">Clear</button></span>
+ </div>
+ <input type="file" id="impf" accept=".txt,.m3u,.m3u8,.csv" hidden>
+ <textarea id="t" placeholder="Anyma Pictures Of You&#10;https://open.spotify.com/playlist/...&#10;https://www.instagram.com/reel/...&#10;https://share.google/..."></textarea>
+ <div class="count"><span id="c">0 songs</span><span>Max 100 per run &bull; Duplicate guard ON</span></div>
+ <div class="bar">
+  <div><label for="f">Playlist / folder name</label><input id="f" value="Song Downloads"></div>
+  <button id="b">Download all</button>
+ </div>
+</section>
+
+<div class="ov" id="ov"><div class="prog" id="pg"><i id="pi"></i></div><span id="op">0%</span></div>
+<div class="mrow"><div id="m"></div><button id="rt" class="mini" hidden>Retry failed</button></div>
+<div id="l"><div id="empty">Your queue will show up here.</div></div>
+</div>
+<div id="vlib" hidden>
+ <div class="lbar">
+  <input id="lq" placeholder="Search your songs">
+  <select id="ls"><option value="new">Newest</option><option value="az">Title A-Z</option><option value="ar">Artist A-Z</option></select>
+  <button id="rf" class="mini" title="Rescan songs">Refresh</button>
+ </div>
+ <div id="lib"></div>
+</div>
+<p class="foot">SHRIZZ 320K &bull; For music you have the right to keep and share.<br><br><button id="ck" class="mini">Check setup</button></p>
+</main>
+
+<div id="cm" class="modal"><div class="mc"><b>Setup check</b><div id="cb"></div><button id="cx" class="mini">Close</button></div></div>
+<div id="qm" class="modal">
+ <div class="mc">
+  <b>Share SHRIZZ</b>
+  <div id="qb" style="margin:14px auto"></div>
+  <div id="qu" class="qurl"></div>
+  <div class="qacts"><button id="qcp" class="mini get">Copy link</button><button id="qx" class="mini">Close</button></div>
+ </div>
+</div>
+
+<audio id="au"></audio>
+<div id="bar" class="pbar"><div class="eq2"><s></s><s></s><s></s><s></s></div><span id="np"></span>
+<button id="pv" class="mini">&#9198;</button><button id="pp" class="mini">&#9199;</button><button id="nx" class="mini">&#9197;</button><input type="range" id="sk" min="0" max="1000" value="0"></div>
+
+<script src="/static/crtwarp.js"></script>
+<script src="/static/neonglyphs.js"></script>
+<script src="/static/qr.js"></script>
+<script>
+if (window.initCRTWarp) {
+  window.initCRTWarp(document.getElementById('crt-bg'), {
+    color: '#167A9C',
+    backgroundColor: '#070A12',
+    mask: 'aperture',
+    columns: 120,
+    curvature: 0.18,
+    persistence: 0.42,
+    scanlineStrength: 0.52,
+    brightness: 0.44,
+    bloom: 0.85,
+    vignette: 0.52
+  });
+}
+if (window.initNeonGlyphs) {
+  window.initNeonGlyphs(document.getElementById('glyphs-bg'), {
+    maskCanvas: document.querySelector('#crt-bg canvas'),
+    colors: ['#FF55E0', '#00F5D4', '#7DF9FF', '#C6FF00'],
+    characters: '♪♫♬♩♭♯𝄞',
+    cellSize: 22,
+    depth: 8,
+    tilt: 30,
+    turn: -10,
+    perspective: 58,
+    sway: 0.55,
+    density: 0.095,
+    speed: 0.25,
+    opacity: 0.85,
+    brightness: 1.25
+  });
+}
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

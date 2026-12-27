@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHRIZZ — 320K</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:oklch(0.13 0.015 245);color:oklch(0.95 0.008 245);margin:0;padding:18px 16px 120px}h2{letter-spacing:3px;font-size:18px}h2 b{color:#C6FF00}.t{padding:14px 12px;border-bottom:1px solid oklch(0.24 0.018 245);font-size:15px;cursor:pointer}.t.c{color:#C6FF00}audio{position:fixed;left:0;right:0;bottom:0;width:100%;padding-bottom:env(safe-area-inset-bottom);background:oklch(0.17 0.016 245)}</style>
+<h2><b>SHRIZZ</b> 320K</h2><div id="l"></div><audio id="a" controls></audio>
+<script>
+const F=__F__,D=__D__,P=new URLSearchParams(location.search).get('play');let i=-1;
+const a=document.getElementById('a'),l=document.getElementById('l');
+F.forEach((n,k)=>{const d=document.createElement('div');d.className='t';d.textContent=n.replace(/\.mp3$/i,'');d.onclick=()=>go(k);l.append(d)});
+function go(k){i=k;a.src='/f/'+encodeURIComponent(D)+'/'+encodeURIComponent(F[k]);a.play();[...l.children].forEach((e,j)=>e.className='t'+(j==k?' c':''))}
+a.onended=()=>{if(i+1<F.length)go(i+1)};if(P&&F.indexOf(P)>=0)go(F.indexOf(P));
+</script>

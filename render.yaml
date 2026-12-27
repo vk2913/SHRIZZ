@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shrizz
+    env: docker
+    plan: starter
+    envVars:
+      - key: SONGAPP_PUBLIC
+        value: "1"
+      - key: SONGAPP_WORKERS
+        value: "4"
+      - key: SHRIZZ_RATE_LIMIT
+        value: "8"
+    healthCheckPath: /ping
