@@ -13,6 +13,7 @@
 1. Double-click `install.command` once (or run `./build-app.command` to create `SHRIZZ.app`).
 2. Double-click `SHRIZZ.app` (Menu-Bar app) or `start.command`.
 3. Double-click `share-online.command` for a temporary public `tinyurl.com` link.
+4. To AirDrop SHRIZZ to another Mac, double-click `package-airdrop.command` and AirDrop `SHRIZZ-AirDrop.zip` (never AirDrop the 164 MB `venv/` folder).
 
 ## Deploy Publicly (Docker / Render / Fly.io)
 ```bash
